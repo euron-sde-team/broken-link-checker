@@ -12,7 +12,7 @@
   <a href="https://github.com/euron-sde-team/euron-broken-link-checker/stargazers"><img alt="Star this repo" src="https://img.shields.io/github/stars/euron-sde-team/euron-broken-link-checker?style=social&label=Star%20this%20repo"></a>
   <a href="https://github.com/euron-sde-team/euron-broken-link-checker/issues"><img alt="Open issues" src="https://img.shields.io/github/issues/euron-sde-team/euron-broken-link-checker?style=flat&color=0891b2"></a>
   <a href="https://github.com/euron-sde-team/euron-broken-link-checker/pulls"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-34d399?style=flat"></a>
-  <img alt="Built with Euron Code" src="https://img.shields.io/badge/built_with-Euron_Code-6d28d9?style=flat">
+  <a href="https://euron.one/code-agent"><img alt="Built with Euron Code" src="https://img.shields.io/badge/built_with-Euron_Code-6d28d9?style=flat"></a>
 </p>
 
 <p align="center">
@@ -86,7 +86,7 @@ scan.
 
 <h3 align="center">Built with Euron Code</h3>
 
-<p align="center">This repository was built with <b>Euron Code</b>, the terminal coding agent for Euron students — from the people who build these platforms. If you like how this repository is built, come and see what we build with it.</p>
+<p align="center">This repository was built with <b><a href="https://euron.one/code-agent">Euron Code</a></b>, the terminal coding agent for Euron students — from the people who build these platforms. If you like how this repository is built, come and see what we build with it.</p>
 
 <p align="center">
   <a href="https://euron.one"><img src="https://img.shields.io/badge/Euron-learn_with_industry_experts-6d28d9?style=flat" alt="Euron"></a>
