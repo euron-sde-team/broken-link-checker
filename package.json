@@ -1,0 +1,20 @@
+{
+  "name": "euron-broken-link-checker",
+  "version": "1.0.0",
+  "description": "Scans a website or docs folder for links that no longer work.",
+  "type": "commonjs",
+  "bin": {
+    "euron-broken-link-checker": "bin/cli.js"
+  },
+  "main": "src/finder.js",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/euron-sde-team/euron-broken-link-checker.git"
+  },
+  "homepage": "https://github.com/euron-sde-team/euron-broken-link-checker#readme",
+  "keywords": ["links", "broken-links", "docs", "scanner", "developer-tool"]
+}
