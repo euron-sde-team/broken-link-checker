@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#101a25"/>
+      <stop offset="100%" stop-color="#16303d"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#0891b2"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="320" fill="url(#bg)"/>
+  <rect x="0" y="316" width="1280" height="4" fill="url(#accent)"/>
+  <g font-family="Menlo, Monaco, 'Courier New', monospace">
+    <text x="640" y="126" text-anchor="middle" fill="#e2f4f8" font-size="48" font-weight="bold">euron-broken-link-checker</text>
+    <text x="640" y="176" text-anchor="middle" fill="#7dd3e0" font-size="22">Scans a website or docs folder for links that no longer work</text>
+    <text x="640" y="228" text-anchor="middle" fill="#4f8a99" font-size="17">HTML + Markdown · zero dependencies · CI-friendly exit codes · built with Euron Code</text>
+  </g>
+  <g font-family="Menlo, Monaco, 'Courier New', monospace" font-size="16">
+    <text x="180" y="278" fill="#5fc878">✓ 200 ok</text>
+    <text x="430" y="278" fill="#f46464">✗ 404 broken</text>
+    <text x="700" y="278" fill="#f46464">✗ ENOTFOUND</text>
+    <text x="990" y="278" fill="#8288a0">exit 0 | exit 1</text>
+  </g>
+</svg>
