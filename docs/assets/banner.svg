@@ -12,7 +12,7 @@
   <rect width="1280" height="320" fill="url(#bg)"/>
   <rect x="0" y="316" width="1280" height="4" fill="url(#accent)"/>
   <g font-family="Menlo, Monaco, 'Courier New', monospace">
-    <text x="640" y="126" text-anchor="middle" fill="#e2f4f8" font-size="48" font-weight="bold">euron-broken-link-checker</text>
+    <text x="640" y="126" text-anchor="middle" fill="#e2f4f8" font-size="48" font-weight="bold">broken-link-checker</text>
     <text x="640" y="176" text-anchor="middle" fill="#7dd3e0" font-size="22">Scans a website or docs folder for links that no longer work</text>
     <text x="640" y="228" text-anchor="middle" fill="#4f8a99" font-size="17">HTML + Markdown · zero dependencies · CI-friendly exit codes · built with Euron Code</text>
   </g>

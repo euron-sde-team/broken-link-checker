@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner.svg" alt="euron-broken-link-checker: scans a website or docs folder for links that no longer work" width="100%">
+  <img src="docs/assets/banner.svg" alt="broken-link-checker: scans a website or docs folder for links that no longer work" width="100%">
 </p>
 
 <p align="center">
@@ -9,9 +9,9 @@
   <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-zero-2ea44f?style=flat">
   <img alt="Tests" src="https://img.shields.io/badge/tests-11_passing-34d399?style=flat">
   <br>
-  <a href="https://github.com/euron-sde-team/euron-broken-link-checker/stargazers"><img alt="Star this repo" src="https://img.shields.io/github/stars/euron-sde-team/euron-broken-link-checker?style=social&label=Star%20this%20repo"></a>
-  <a href="https://github.com/euron-sde-team/euron-broken-link-checker/issues"><img alt="Open issues" src="https://img.shields.io/github/issues/euron-sde-team/euron-broken-link-checker?style=flat&color=0891b2"></a>
-  <a href="https://github.com/euron-sde-team/euron-broken-link-checker/pulls"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-34d399?style=flat"></a>
+  <a href="https://github.com/euron-sde-team/broken-link-checker/stargazers"><img alt="Star this repo" src="https://img.shields.io/github/stars/euron-sde-team/broken-link-checker?style=social&label=Star%20this%20repo"></a>
+  <a href="https://github.com/euron-sde-team/broken-link-checker/issues"><img alt="Open issues" src="https://img.shields.io/github/issues/euron-sde-team/broken-link-checker?style=flat&color=0891b2"></a>
+  <a href="https://github.com/euron-sde-team/broken-link-checker/pulls"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-34d399?style=flat"></a>
   <a href="https://euron.one/code-agent"><img alt="Built with Euron Code" src="https://img.shields.io/badge/built_with-Euron_Code-6d28d9?style=flat"></a>
 </p>
 
@@ -23,7 +23,7 @@
   <b><a href="#-tests">Tests</a></b>
 </p>
 
-**euron-broken-link-checker** is a zero-dependency developer tool that scans a
+**broken-link-checker** is a zero-dependency developer tool that scans a
 documentation folder (or any set of HTML/Markdown files) for links that no longer
 work — 404s, gone pages, and unresolvable hosts. It follows redirects, reports the
 exact file and line of every broken link, and exits non-zero so it drops straight
@@ -32,11 +32,11 @@ into CI.
 ## ⚡ Quickstart
 
 ```bash
-git clone https://github.com/euron-sde-team/euron-broken-link-checker.git
-cd euron-broken-link-checker
-npm link                                    # puts `euron-broken-link-checker` on your PATH
-euron-broken-link-checker ./docs            # scan a docs folder
-euron-broken-link-checker ./docs --base https://docs.example.com   # also resolve relative links
+git clone https://github.com/euron-sde-team/broken-link-checker.git
+cd broken-link-checker
+npm link                                    # puts `broken-link-checker` on your PATH
+broken-link-checker ./docs            # scan a docs folder
+broken-link-checker ./docs --base https://docs.example.com   # also resolve relative links
 ```
 
 No `npm install` needed: the tool has zero dependencies and runs on Node.js 18+
@@ -100,7 +100,7 @@ scan.
 
 ## 📚 Table of contents
 
-- [Why euron-broken-link-checker](#-why-euron-broken-link-checker)
+- [Why broken-link-checker](#-why-broken-link-checker)
 - [Quickstart](#-quickstart)
 - [What it scans](#-what-it-scans)
 - [Screenshots](#️-screenshots)

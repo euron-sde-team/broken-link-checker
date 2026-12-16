@@ -89,7 +89,7 @@ async function checkLinks(links, opts = {}) {
             method: "GET",
             redirect: "manual",
             signal: ctrl.signal,
-            headers: { "User-Agent": "euron-broken-link-checker/1.0" },
+            headers: { "User-Agent": "broken-link-checker/1.0" },
           });
           clearTimeout(timer);
 

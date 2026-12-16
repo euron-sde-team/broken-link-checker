@@ -5,11 +5,11 @@ const path = require("node:path");
 const { scanFolder } = require("../src/finder.js");
 
 function printHelp() {
-  console.log(`euron-broken-link-checker - scan a website or docs folder for broken links
+  console.log(`broken-link-checker - scan a website or docs folder for broken links
 
 Usage:
-  euron-broken-link-checker <folder>          Scan .md/.html/.txt files in a folder
-  euron-broken-link-checker <folder> --base <url>   Also resolve+check relative links against <url>
+  broken-link-checker <folder>          Scan .md/.html/.txt files in a folder
+  broken-link-checker <folder> --base <url>   Also resolve+check relative links against <url>
 
 Options:
   --base <url>   Base URL for resolving relative links (folder scans)
@@ -21,8 +21,8 @@ Exit codes:
   1  broken links found (or bad usage)
 
 Examples:
-  euron-broken-link-checker ./docs
-  euron-broken-link-checker ./docs --base https://docs.example.com
+  broken-link-checker ./docs
+  broken-link-checker ./docs --base https://docs.example.com
 `);
 }
 
