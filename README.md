@@ -84,6 +84,15 @@ scheme-skipping), URL resolution (relative, absolute, protocol-relative), the
 checker with an injected fake fetch (200/404/error/redirect), and a full folder
 scan.
 
+## 🏗️ Architecture
+
+Zero dependencies by design: the CLI is a small pipeline — an argument parser,
+a file walker, an extractor for HTML and Markdown links (with line numbers),
+and a checker built on Node's `fetch`. The checker takes an injectable fetch,
+so every test runs offline against fake responses.
+
+Full architecture document → [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+
 <h3 align="center">Built with Euron Code</h3>
 
 <p align="center">This repository was built with <b><a href="https://euron.one/code-agent">Euron Code</a></b>, the terminal coding agent for Euron students — from the people who build these platforms. If you like how this repository is built, come and see what we build with it.</p>
@@ -106,6 +115,7 @@ scan.
 - [Screenshots](#️-screenshots)
 - [Exit codes](#-exit-codes)
 - [Tests](#-tests)
+- [Architecture](docs/ARCHITECTURE.md)
 - [Contributing](#-contributing)
 - [License](#-license)
 
