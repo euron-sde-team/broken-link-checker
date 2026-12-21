@@ -93,6 +93,13 @@ so every test runs offline against fake responses.
 
 Full architecture document → [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
+### Design decisions
+
+- **Zero dependencies** — Node's built-in `fetch` API, no external HTTP client library. The CLI is a small pipeline: argument parser → file walker → link extractor → checker.
+- **Injectable fetch** — the checker takes an injectable fetch function, so every test runs offline against fake responses. No network in tests; no mocking library needed.
+- **Line-number extraction** — links are extracted with line numbers (HTML and Markdown), so the report tells you exactly where each broken link is. No guessing, no full-file parsing.
+- **Configurable via CLI flags** — concurrency limit, timeout, ignore patterns, and output format (table/JSON) are all CLI flags. No config file; the CLI is self-contained.
+
 <h3 align="center">Built with Euron Code</h3>
 
 <p align="center">This repository was built with <b><a href="https://euron.one/code-agent">Euron Code</a></b>, the terminal coding agent for Euron students — from the people who build these platforms. If you like how this repository is built, come and see what we build with it.</p>
