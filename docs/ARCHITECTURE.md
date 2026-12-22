@@ -25,7 +25,7 @@ flowchart LR
 |------|----------------|
 | `bin/cli.js` | Argument parsing (`--base`, `--timeout`, `--help`), human-readable report, exit codes (`0` clean / `1` broken or bad usage) |
 | `src/finder.js` | The whole engine: `resolveUrl` (scheme filtering, protocol-relative fix-up), `extractLinks` (HTML `href`/`src`, Markdown inline + reference-style, per-line so line numbers are exact, dedupe via a `Set`), `findFiles` (recursive walk with a skip list), `checkLinks` (parallel fetches with `AbortController` timeouts, manual redirect following up to 5 hops), `scanFolder` (ties it together, splits checkable absolute links from relative "local" ones) |
-| `test/*.test.js` | `node:test` suite — 11 tests, no network |
+| `test/*.test.js` | `node:test` suite — 17 tests, no network |
 
 ## Design decisions
 
@@ -39,7 +39,7 @@ flowchart LR
 ## Testing strategy
 
 ```bash
-npm test    # node --test test/*.test.js — 11 tests, offline
+npm test    # node --test test/*.test.js — 17 tests, offline
 ```
 
 Covering link extraction from HTML and Markdown (line numbers, scheme-skipping),

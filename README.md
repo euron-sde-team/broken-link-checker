@@ -7,7 +7,7 @@
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-0e7490?style=flat"></a>
   <img alt="Node.js" src="https://img.shields.io/badge/Node.js-18+-339933?style=flat&logo=nodedotjs&logoColor=white">
   <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-zero-2ea44f?style=flat">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-11_passing-34d399?style=flat">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-17_passing-34d399?style=flat">
   <br>
   <a href="https://github.com/euron-sde-team/broken-link-checker/stargazers"><img alt="Star this repo" src="https://img.shields.io/github/stars/euron-sde-team/broken-link-checker?style=social&label=Star%20this%20repo"></a>
   <a href="https://github.com/euron-sde-team/broken-link-checker/issues"><img alt="Open issues" src="https://img.shields.io/github/issues/euron-sde-team/broken-link-checker?style=flat&color=0891b2"></a>
@@ -76,7 +76,7 @@ Wire it into CI or a pre-commit hook to catch dead links before they ship.
 ## 🧪 Tests
 
 ```bash
-npm test    # 11 tests, node:test, no dependencies, no network
+npm test    # 17 tests, node:test, no dependencies, no network
 ```
 
 Covering link extraction from HTML and Markdown (including line numbers and

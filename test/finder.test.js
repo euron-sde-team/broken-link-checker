@@ -67,6 +67,26 @@ test("extractLinks: markdown skips non-http schemes", () => {
   assert.deepStrictEqual(links, []);
 });
 
+// ---- extractLinks: no base ------------------------------------------------
+
+test("extractLinks: without a base, relative links are kept verbatim", () => {
+  const md = "[setup](./setup.md)\n\n<img src=\"img/logo.png\">";
+  const links = extractLinks(md, null);
+  assert.deepStrictEqual(links, [
+    { href: "./setup.md", line: 1 },
+    { href: "img/logo.png", line: 3 },
+  ]);
+});
+
+test("extractLinks: without a base, absolute links stay absolute and ignored schemes are skipped", () => {
+  const html =
+    '<a href="https://x.dev">X</a><a href="mailto:a@b.c">m</a>' +
+    '<a href="tel:123">t</a><a href="javascript:void(0)">j</a>' +
+    '<a href="data:text/plain,hi">d</a><a href="#section">s</a>';
+  const links = extractLinks(html, null);
+  assert.deepStrictEqual(links, [{ href: "https://x.dev/", line: 1 }]);
+});
+
 // ---- resolveUrl ------------------------------------------------------------
 
 test("resolveUrl: relative, absolute and protocol-relative", () => {
@@ -86,6 +106,21 @@ test("resolveUrl: relative, absolute and protocol-relative", () => {
     resolveUrl("//cdn.dev/a", "https://site.dev/"),
     "https://cdn.dev/a"
   );
+});
+
+test("resolveUrl: without a base, relative hrefs are returned unchanged", () => {
+  assert.strictEqual(resolveUrl("./setup.md", null), "./setup.md");
+  assert.strictEqual(resolveUrl("img/logo.png", null), "img/logo.png");
+  assert.strictEqual(resolveUrl("/docs/intro", null), "/docs/intro");
+  assert.strictEqual(resolveUrl("//cdn.dev/a", null), "https://cdn.dev/a");
+  assert.strictEqual(resolveUrl("https://x.dev/z", null), "https://x.dev/z");
+  assert.strictEqual(resolveUrl("ftp://x.dev/z", null), null);
+});
+
+test("resolveUrl: without a base, ignored schemes still return null", () => {
+  for (const href of ["mailto:a@b.c", "tel:123", "javascript:void(0)", "data:text/plain,hi", "#frag", ""]) {
+    assert.strictEqual(resolveUrl(href, null), null);
+  }
 });
 
 // ---- checkLinks ------------------------------------------------------------
@@ -149,6 +184,61 @@ test("scanFolder: finds and reports links in a docs folder", async () => {
     assert.ok(brokenHrefs.includes("https://site.dev/gone"));
     // relative link in html resolved against the site root or skipped gracefully
     assert.ok(result.total >= 2);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("scanFolder: without a base, relative links are reported as local with file and line", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "blc-"));
+  fs.writeFileSync(
+    path.join(dir, "guide.md"),
+    "# Guide\n\n[setup](./setup.md) [mail](mailto:a@b.c) [top](#top)\n[ext](https://site.dev/ok)\n"
+  );
+  fs.writeFileSync(
+    path.join(dir, "index.html"),
+    '<img src="img/logo.png">\n<a href="tel:123">t</a>\n'
+  );
+  const fetched = [];
+  const fakeFetch = async (url) => {
+    fetched.push(url);
+    return { status: 200, ok: true };
+  };
+  try {
+    const result = await scanFolder(dir, { fetch: fakeFetch });
+    assert.strictEqual(result.total, 3);
+    assert.deepStrictEqual(result.local, [
+      { href: "./setup.md", line: 3, file: "guide.md" },
+      { href: "img/logo.png", line: 1, file: "index.html" },
+    ]);
+    // Relative (local) links are never fetched.
+    assert.deepStrictEqual(fetched, ["https://site.dev/ok"]);
+    assert.deepStrictEqual(result.ok.map((l) => l.href), ["https://site.dev/ok"]);
+    assert.deepStrictEqual(result.broken, []);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("scanFolder: with a base, relative links are resolved and checked, not local", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "blc-"));
+  fs.writeFileSync(
+    path.join(dir, "guide.md"),
+    "[setup](./setup.md) [gone](https://site.dev/gone)\n"
+  );
+  const fakeFetch = async (url) => {
+    if (url.endsWith("/gone")) return { status: 404, ok: false };
+    return { status: 200, ok: true };
+  };
+  try {
+    const result = await scanFolder(dir, {
+      fetch: fakeFetch,
+      baseUrl: "https://site.dev/docs/",
+    });
+    assert.deepStrictEqual(result.local, []);
+    assert.deepStrictEqual(result.ok.map((l) => l.href), ["https://site.dev/docs/setup.md"]);
+    assert.deepStrictEqual(result.broken.map((l) => l.href), ["https://site.dev/gone"]);
+    assert.strictEqual(result.total, 2);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
