@@ -5,7 +5,10 @@ const path = require("node:path");
 
 /**
  * Resolve a possibly-relative href against a base URL.
- * Returns null when the href should be skipped (fragment, empty, bad base).
+ * Returns null when the href should be skipped (fragment, empty, bad base,
+ * non-http(s) scheme). Without a base, absolute http(s) URLs are returned
+ * as-is and relative hrefs are returned unchanged, so callers can report
+ * them (e.g. as "local") instead of dropping them.
  * @param {string} href
  * @param {string} base
  * @returns {string|null}
@@ -16,14 +19,27 @@ function resolveUrl(href, base) {
   if (h === "" || h.startsWith("#")) return null;
   if (/^(mailto:|tel:|javascript:|data:|#)/i.test(h)) return null;
 
+  let candidate = h;
+  if (candidate.startsWith("//")) candidate = "https:" + candidate;
+
+  if (base) {
+    try {
+      const u = new URL(candidate, new URL(base));
+      if (u.protocol !== "http:" && u.protocol !== "https:") return null;
+      return u.href;
+    } catch {
+      return null;
+    }
+  }
+
+  // No base: only absolute URLs parse here. Relative hrefs throw, and are
+  // kept verbatim for the caller to report rather than fetched or dropped.
   try {
-    let candidate = h;
-    if (candidate.startsWith("//")) candidate = "https:" + candidate;
-    const u = new URL(candidate, base ? new URL(base) : undefined);
+    const u = new URL(candidate);
     if (u.protocol !== "http:" && u.protocol !== "https:") return null;
     return u.href;
   } catch {
-    return null;
+    return h;
   }
 }
 
